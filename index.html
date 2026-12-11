@@ -388,6 +388,38 @@
           </form>
         </div>
       </section>
+
+      <!-- Отдельная форма подписки на email-рассылку BookFlow. Не связана с регистрацией аккаунта. -->
+      <section class="newsletter-section" id="newsletter" aria-labelledby="newsletterTitle">
+        <div class="newsletter-inner section-wrap">
+          <div class="newsletter-copy">
+            <div class="newsletter-eyebrow"><span></span> ПИСЬМА ДЛЯ ТЕХ, КТО ЛЮБИТ ИСТОРИИ</div>
+            <h2 id="newsletterTitle">Твоя следующая<br /><em>любимая книга</em><br />начинается здесь.</h2>
+            <p>Получай книжные подборки под настроение, знакомься с новинками и находи истории, которые захочется читать или слушать.</p>
+            <div class="newsletter-benefits">
+              <span>✳ Персональные рекомендации</span>
+              <span>✳ Новинки и тематические подборки</span>
+              <span>✳ Специальные предложения BookFlow</span>
+            </div>
+          </div>
+          <form class="newsletter-form" id="newsletterForm" data-unisender-form novalidate>
+            <div class="newsletter-form-kicker">BOOKFLOW LETTERS</div>
+            <h3>Остаёмся на связи?</h3>
+            <p class="newsletter-form-intro">Оставь контакты — будем присылать только то, что действительно интересно читателям.</p>
+            <label for="newsletterName">Как к тебе обращаться?</label>
+            <input id="newsletterName" name="name" type="text" autocomplete="given-name" placeholder="Твоё имя" required />
+            <label for="newsletterEmail">Электронная почта</label>
+            <input id="newsletterEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required />
+            <label class="newsletter-consent" for="newsletterConsent">
+              <input id="newsletterConsent" name="email_consent" type="checkbox" value="yes" required />
+              <span>Я согласен(на) получать email-рассылку BookFlow и даю согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span>
+            </label>
+            <button class="button newsletter-submit" type="submit">Подписаться <span>→</span></button>
+            <p class="newsletter-message" id="newsletterMessage" role="status" aria-live="polite"></p>
+            <p class="newsletter-privacy">Отписаться можно в любой момент.</p>
+          </form>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer section-wrap">
