@@ -198,4 +198,34 @@
     form.reset();
     formStarted = false;
   });
+
+  // Отдельная подписка на email-рассылку (не регистрация аккаунта).
+  const newsletterForm = document.querySelector('#newsletterForm');
+  if (newsletterForm) {
+    const newsletterConsent = document.querySelector('#newsletterConsent');
+    const newsletterMessage = document.querySelector('#newsletterMessage');
+    let newsletterStarted = false;
+    function markNewsletterStarted() {
+      if (newsletterStarted) return;
+      newsletterStarted = true;
+      track('newsletter_form_start');
+    }
+    newsletterForm.addEventListener('input', markNewsletterStarted);
+    newsletterForm.addEventListener('change', markNewsletterStarted);
+    newsletterForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!newsletterForm.reportValidity()) return;
+      if (!newsletterConsent.checked) {
+        newsletterConsent.reportValidity();
+        return;
+      }
+      // При подключении UniSender замените эту демонстрационную обработку
+      // штатным embed-кодом или endpoint формы из аккаунта UniSender.
+      track('newsletter_subscription', { method: 'website_form' });
+      newsletterMessage.textContent = 'Спасибо за подписку! Скоро встретимся в твоей почте.';
+      newsletterForm.reset();
+      newsletterStarted = false;
+    });
+  }
+
 })();
